@@ -1,0 +1,89 @@
+---
+import { Image, getImage } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Icone from '../../components/Icone.astro';
+import Preco from '../../components/Preco.astro';
+import Vitrine from '../../components/Vitrine.astro';
+import avaliacoes from '../../dados/avaliacoes.json';
+import loja from '../../dados/loja.json';
+import { catalogo, type Produto } from '../../lib/catalogo';
+import { imagem } from '../../lib/imagens';
+import { produtoSchema, trilha } from '../../lib/schema';
+export async function getStaticPaths() { return (await catalogo.listar()).map((p) => ({ params: { slug: p.slug }, props: { p } })); }
+const { p } = Astro.props as { p: Produto };
+const fotos = (['frasco', 'cena', 'textura'] as const).map((t) => ({ t, src: imagem(`${p.slug}-${t}`), alt: p.alt[t] }));
+const og = await getImage({ src: imagem(`${p.slug}-cena`), width: 1000, format: 'jpg', quality: 80 });
+const combina = await Promise.all(p.combina.map((s) => catalogo.buscar(s)));
+const abas = [['descricao', 'Descrição'], ['uso', 'Modo de uso'], ['ingredientes', 'Ingredientes']];
+---
+<Base titulo={`${p.nome}, ${p.tipo.toLowerCase()}`} descricao={`${p.resumo} ${p.tipo} ${p.nome}, ${p.volume}. Produto fictício de uma loja demonstrativa.`} og={og.src} dados={[produtoSchema(p, [og.src]), trilha([['Início', '/'], ['Loja', '/loja/'], [p.nome, `/produto/${p.slug}/`]])]}>
+  <div class="miolo">
+    <nav class="mono migalhas" aria-label="Você está em"><a href="/loja/">Loja</a> / <span aria-current="page">{p.nome}</span></nav>
+    <div class="produto">
+      <div class="galeria" data-galeria>
+        <ul class="fotos">{fotos.map((f, i) => <li data-foto={i} hidden={i > 0}>
+          <button type="button" class:list={['zoom', f.t]} data-zoom aria-pressed="false" aria-label="Ampliar a imagem"><Image src={f.src} alt={f.alt} widths={[420, 720, 1200]} sizes="(min-width: 64rem) 50vw, 92vw" quality={84} loading={i ? 'lazy' : 'eager'} fetchpriority={i ? 'auto' : 'high'} /><span class="lupa"><Icone nome="lupa" tamanho={18} /></span></button>
+        </li>)}</ul>
+        <ul class="minis">{fotos.map((f, i) => <li><button type="button" class={f.t} data-mostra={i} aria-pressed={i === 0 ? 'true' : 'false'} aria-label={`Ver imagem ${i + 1}: ${{ frasco: 'produto', cena: 'ambiente', textura: 'textura' }[f.t]}`}><Image src={f.src} alt="" width={160} quality={72} loading="eager" /></button></li>)}</ul>
+      </div>
+      <div class="ficha">
+        <p class="mono">{p.hora}, {p.momento.toLowerCase()}</p>
+        <h1>{p.nome}</h1>
+        <p class="tipo">{p.tipo}, <span class="mono">{p.volume}</span></p>
+        <p class="frase">{p.resumo}</p>
+        <p class="valor"><Preco preco={p.preco} anterior={p.precoAnterior} /></p>
+        <form class="compra" data-adicionar={p.slug}>
+          <div class="qtd" data-qtd><button type="button" aria-label="Diminuir quantidade"><Icone nome="menos" tamanho={14} /></button><label class="so-leitor" for="qtd">Quantidade</label><input id="qtd" name="qtd" type="number" value="1" min="1" max={loja.quantidadeMaxima} inputmode="numeric" /><button type="button" aria-label="Aumentar quantidade"><Icone nome="mais" tamanho={14} /></button></div>
+          <button class="botao">Adicionar à sacola</button>
+          <button type="button" class="icone-botao fav" data-favorito={p.slug} aria-pressed="false" aria-label={`Guardar ${p.nome} nos favoritos`}><Icone nome="coracao" /></button>
+        </form>
+        <p class="suave peles">Para pele {p.pele.join(', ').toLowerCase()}</p>
+        <div class="abas" data-abas>
+          <div class="nomes" role="tablist" aria-label="Sobre o produto" hidden>{abas.map(([id, nome], i) => <button type="button" role="tab" id={`aba-${id}`} aria-controls={id} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{nome}</button>)}</div>
+          <section id="descricao"><h2>Descrição</h2><p>{p.descricao}</p></section>
+          <section id="uso"><h2>Modo de uso</h2><ol>{p.uso.map((u) => <li>{u}</li>)}</ol></section>
+          <section id="ingredientes"><h2>Ingredientes</h2><dl>{p.ingredientes.map((i) => <div><dt>{i.nome}{i.dose && <span class="mono"> {i.dose}</span>}</dt><dd class="suave">{i.papel}</dd></div>)}</dl></section>
+        </div>
+      </div>
+    </div>
+  </div>
+  <section class="opinioes" aria-labelledby="t-opinioes"><div class="miolo">
+    <h2 class="titulo" id="t-opinioes">Avaliações de exemplo</h2><p class="suave">{avaliacoes.aviso}</p>
+    <ul>{avaliacoes.itens.map((a) => <li><h3>{a.titulo}</h3><p>{a.texto}</p><p class="mono">{a.autor}</p></li>)}</ul>
+  </div></section>
+  <section class="secao miolo" aria-labelledby="t-combina"><h2 class="titulo" id="t-combina">Combina com {p.nome}</h2><ul class="tres">{combina.map((c) => <li><Vitrine produto={c} nivel="h3" /></li>)}</ul></section>
+</Base>
+<script>
+  const g = document.querySelector('[data-galeria]')!, fotos = g.querySelectorAll<HTMLElement>('[data-foto]'), minis = g.querySelectorAll<HTMLElement>('[data-mostra]');
+  const soltar = () => g.querySelectorAll('[data-zoom]').forEach((z) => { z.setAttribute('aria-pressed', 'false'); z.setAttribute('aria-label', 'Ampliar a imagem'); });
+  minis.forEach((m, i) => m.addEventListener('click', () => { soltar(); fotos.forEach((f, k) => { f.hidden = k !== i; }); minis.forEach((x, k) => x.setAttribute('aria-pressed', String(k === i))); }));
+  g.querySelectorAll<HTMLElement>('[data-zoom]').forEach((z) => {
+    const img = z.querySelector('img')!, mover = (e: PointerEvent | MouseEvent) => { const r = z.getBoundingClientRect(); img.style.transformOrigin = `${((e.clientX - r.left) / r.width) * 100}% ${((e.clientY - r.top) / r.height) * 100}%`; };
+    z.addEventListener('click', (e) => { const on = z.getAttribute('aria-pressed') !== 'true'; if (on) { if (e.detail) mover(e); else img.style.transformOrigin = '50% 50%'; img.sizes = '200vw'; } z.setAttribute('aria-pressed', String(on)); z.setAttribute('aria-label', on ? 'Reduzir a imagem' : 'Ampliar a imagem'); });
+    z.addEventListener('pointermove', mover); z.addEventListener('keydown', (e) => { if (e.key === 'Escape') soltar(); });
+  });
+  const q = document.querySelector('[data-qtd]')!, n = q.querySelector('input')!, [menos, mais] = q.querySelectorAll('button');
+  const por = (v: number) => { n.value = String(Math.min(+n.max, Math.max(1, Math.trunc(v) || 1))); menos.disabled = +n.value <= 1; mais.disabled = +n.value >= +n.max; };
+  menos.addEventListener('click', () => por(+n.value - 1)); mais.addEventListener('click', () => por(+n.value + 1)); n.addEventListener('change', () => por(+n.value)); por(1);
+  // abas: sem JavaScript, as três partes aparecem uma embaixo da outra
+  const c = document.querySelector('[data-abas]')!, abas = [...c.querySelectorAll<HTMLElement>('[role=tab]')], partes = abas.map((a) => document.getElementById(a.getAttribute('aria-controls')!)!);
+  const abrir = (i: number, foco = false) => abas.forEach((a, k) => { a.setAttribute('aria-selected', String(k === i)); a.tabIndex = k === i ? 0 : -1; partes[k].hidden = k !== i; if (foco && k === i) a.focus(); });
+  c.querySelector<HTMLElement>('[role=tablist]')!.hidden = false;
+  abas.forEach((a, i) => { partes[i].setAttribute('role', 'tabpanel'); partes[i].setAttribute('aria-labelledby', a.id); partes[i].tabIndex = 0; partes[i].querySelector('h2')!.classList.add('so-leitor'); a.addEventListener('click', () => abrir(i)); a.addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); abrir((i + d + abas.length) % abas.length, true); } }); });
+  abrir(0);
+</script>
+<style>
+  .migalhas { padding-block: 1.2rem; } .migalhas a { padding-block: .4rem; }
+  .produto { display: grid; gap: var(--e-4); padding-bottom: var(--secao); } .galeria { min-width: 0; }
+  .zoom { display: block; width: 100%; aspect-ratio: 4/5; overflow: hidden; background: var(--creme); cursor: zoom-in; position: relative; } .zoom img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s var(--suave); } .zoom.frasco img { object-fit: contain; padding: 5%; }
+  .zoom[aria-pressed='true'] { cursor: zoom-out; } .zoom[aria-pressed='true'] img { transform: scale(2.2); } .lupa { position: absolute; right: 1rem; bottom: 1rem; }
+  .minis { display: flex; gap: .7rem; margin-top: .7rem; } .minis button { width: 4.5rem; aspect-ratio: 4/5; background: var(--creme); border-bottom: 2px solid transparent; } .minis img { width: 100%; height: 100%; object-fit: cover; } .minis .frasco img { object-fit: contain; } .minis button[aria-pressed='true'] { border-color: var(--cobre); }
+  h1 { font-size: clamp(4rem, 2.5rem + 6vw, 7.5rem); color: var(--taupe); letter-spacing: -.03em; margin: .5rem 0 .9rem; line-height: 1; } .ficha .frase { margin-top: 1.5rem; max-width: 26rem; } .valor { font-size: 1.375rem; margin-top: 1.5rem; }
+  .compra { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem; margin-top: 1.2rem; } .compra .qtd { margin: 0; min-height: 3.25rem; } .compra .botao { flex: 1 1 12rem; max-width: 20rem; } .compra input { width: 2rem; border: 0; background: none; text-align: center; font: 400 1rem/1 var(--mono); appearance: textfield; padding: .5rem 0; } .compra input::-webkit-inner-spin-button { appearance: none; }
+  .fav[aria-pressed='true'] :global(svg) { fill: var(--cobre); stroke: var(--cobre); } .peles { margin-top: 1rem; font-size: var(--t-menor); }
+  .abas { margin-top: var(--e-4); border-top: 1px solid var(--linha); } .nomes { display: flex; gap: 1.6rem; margin-bottom: 1rem; } .nomes button { padding: 1rem 0 .8rem; border-top: 1px solid transparent; margin-top: -1px; color: var(--cafe-suave); } .nomes button[aria-selected='true'] { color: var(--cafe); border-color: var(--cobre); }
+  .abas section { max-width: 34rem; padding-bottom: 1rem; } .abas section h2:not(.so-leitor) { font-size: 1.75rem; margin: 1.2rem 0 .5rem; } .abas ol { counter-reset: n; display: grid; gap: .8rem; } .abas ol li { counter-increment: n; display: grid; grid-template-columns: 2rem 1fr; } .abas ol li::before { content: counter(n); font: 400 var(--t-nota)/1.9 var(--mono); color: var(--cobre-texto); } .abas dl { display: grid; gap: .9rem; }
+  @media (min-width: 64rem) { .produto { grid-template-columns: 1.15fr 1fr; gap: clamp(3rem, 6vw, 7rem); } .galeria { position: sticky; top: calc(var(--barra) + 1rem); align-self: start; } .zoom { aspect-ratio: auto; height: min(calc(100svh - 14rem), 52rem); min-height: 26rem; } .ficha { padding-top: 1rem; } }
+  .opinioes { background: var(--creme); padding-block: var(--e-6); } .opinioes .suave { max-width: 38rem; margin-top: 1rem; } .opinioes ul { display: grid; gap: var(--e-3) var(--e-5); margin-top: var(--e-4); } .opinioes li { border-top: 1px solid var(--linha); padding-top: 1.2rem; } .opinioes h3 { font-size: 1.625rem; margin-bottom: .6rem; } .opinioes .mono { margin-top: .8rem; } @media (min-width: 48rem) { .opinioes ul { grid-template-columns: 1fr 1fr; } }
+  .tres { display: grid; gap: var(--e-4) clamp(1.5rem, 4vw, 4.5rem); margin-top: var(--e-4); } @media (min-width: 40rem) { .tres { grid-template-columns: repeat(3, 1fr); } }
+</style>

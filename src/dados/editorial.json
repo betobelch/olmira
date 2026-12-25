@@ -1,0 +1,20 @@
+{
+  "principios": [
+    { "titulo": "Fórmulas curtas", "texto": "Cada ingrediente tem uma função que cabe numa frase. O que não tem função fica de fora." },
+    { "titulo": "Doses declaradas", "texto": "Quando um ativo é o motivo do produto, a concentração aparece no rótulo." },
+    { "titulo": "A hora certa", "texto": "De manhã, textura leve e proteção. À noite, creme mais denso e tempo." }
+  ],
+  "rotina": [
+    { "passo": "Limpar", "produto": "alba", "texto": "Água morna e um pouco de gel, por um minuto." },
+    { "passo": "Tratar", "produto": "aurora", "texto": "Três gotas de sérum, do centro para fora." },
+    { "passo": "Cuidar", "produto": "vespera", "texto": "Uma camada de creme antes de apagar a luz." }
+  ],
+  "ingredientes": [
+    { "nome": "Niacinamida", "origem": "Vitamina B3", "texto": "Usada em cremes e séruns para ajudar a uniformizar a aparência da pele. Combina com quase tudo.", "em": ["aurora"] },
+    { "nome": "Ácido hialurônico", "origem": "Obtido por fermentação", "texto": "Retém água na superfície e ajuda a hidratar. Funciona melhor sobre a pele ainda úmida.", "em": ["aurora"] },
+    { "nome": "Ceramidas", "origem": "Lipídios semelhantes aos da pele", "texto": "Ajudam a manter a barreira que segura a hidratação.", "em": ["vespera"] },
+    { "nome": "Esqualano", "origem": "Derivado da cana-de-açúcar", "texto": "Um óleo leve, sem cheiro, que deixa sensação de maciez.", "em": ["vespera", "zenite"] },
+    { "nome": "Pantenol", "origem": "Provitamina B5", "texto": "Ajuda a hidratar e traz conforto à pele ressecada.", "em": ["orvalho"] },
+    { "nome": "Óxido de zinco", "origem": "Mineral", "texto": "Filtro que fica sobre a pele e reflete parte da luz.", "em": ["zenite"] }
+  ]
+}

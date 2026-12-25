@@ -1,0 +1,31 @@
+---
+// Produto na grade da loja, nos favoritos e nas combinações.
+import { Image } from 'astro:assets';
+import type { Produto } from '../lib/catalogo';
+import { imagem } from '../lib/imagens';
+import Icone from './Icone.astro';
+import Preco from './Preco.astro';
+interface Props { produto: Produto; nivel?: 'h2' | 'h3'; prioridade?: boolean }
+const { produto: p, nivel: H = 'h2', prioridade = false } = Astro.props;
+---
+<article class="vitrine">
+  <a href={`/produto/${p.slug}/`} class="foto" tabindex="-1" aria-hidden="true">
+    <Image src={imagem(`${p.slug}-frasco`)} alt="" widths={[320, 480, 720]} sizes="(min-width: 64rem) 28vw, (min-width: 40rem) 44vw, 88vw" quality={82} loading={prioridade ? 'eager' : 'lazy'} />
+  </a>
+  <div class="linha">
+    <H><a href={`/produto/${p.slug}/`}>{p.nome}</a></H>
+    <button type="button" class="icone-botao fav" data-favorito={p.slug} aria-pressed="false" aria-label={`Guardar ${p.nome} nos favoritos`}><Icone nome="coracao" /></button>
+  </div>
+  <p class="suave tipo">{p.tipo}</p>
+  <div class="linha base"><Preco preco={p.preco} anterior={p.precoAnterior} /><span class="mono">{p.volume}</span></div>
+</article>
+<style>
+  .foto { display: block; background: var(--creme); padding: 8% 6%; margin-bottom: 1.1rem; overflow: hidden; }
+  .foto img { width: 100%; transition: transform 1.1s var(--suave); }
+  .vitrine:hover .foto img { transform: translateY(-2.5%); }
+  .linha { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+  h2, h3 { font-size: 2.125rem; } h2 a, h3 a { text-decoration: none; }
+  .tipo { font-size: var(--t-menor); } .base { margin-top: .5rem; font-size: var(--t-menor); }
+  .fav { margin-right: -.75rem; }
+  .fav[aria-pressed="true"] :global(svg) { fill: var(--cobre); stroke: var(--cobre); }
+</style>

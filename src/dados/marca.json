@@ -1,0 +1,23 @@
+{
+  "nome": "Olmira",
+  "larguraNome": 4.02,
+  "assinatura": "A pele, hora a hora.",
+  "frase": "Seis cuidados que acompanham a luz do dia, da primeira água ao silêncio da noite.",
+  "descricao": "Olmira, loja demonstrativa de cosméticos: seis produtos para o rosto e o corpo, pensados para cada hora do dia. Marca e produtos fictícios.",
+  "email": "ola@olmira.example",
+  "horario": "Segunda a sexta, das 9h às 18h",
+  "produtoHero": "vespera",
+  "produtoDestaque": "aurora",
+  "demonstrativo": true,
+  "aviso": "Loja demonstrativa. Marca e produtos fictícios. Nenhuma compra é realizada.",
+  "site": { "url": "https://olmira.example", "indexar": true },
+  "menu": [
+    { "nome": "Início", "href": "/" },
+    { "nome": "Sobre", "href": "/sobre/" },
+    { "nome": "Ciência", "href": "/ciencia/" },
+    { "nome": "Loja", "href": "/loja/" },
+    { "nome": "Diário", "href": "/diario/" },
+    { "nome": "Contato", "href": "/contato/" }
+  ],
+  "etapasHero": ["role para explorar", "a tampa se abre", "o creme em espiral"]
+}

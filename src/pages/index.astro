@@ -1,0 +1,118 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Icone from '../components/Icone.astro';
+import Artigo from '../components/Artigo.astro';
+import Aviso from '../components/Aviso.astro';
+import marca from '../dados/marca.json';
+import editorial from '../dados/editorial.json';
+import { catalogo } from '../lib/catalogo';
+import { imagem } from '../lib/imagens';
+import { organizacao } from '../lib/schema';
+import { reais } from '../lib/dinheiro';
+const produtos = await catalogo.listar(), d = await catalogo.buscar(marca.produtoDestaque);
+const artigos = (await getCollection('diario')).sort((a, b) => +b.data.data - +a.data.data);
+const rotina = await Promise.all(editorial.rotina.map(async (r) => ({ ...r, p: await catalogo.buscar(r.produto) })));
+---
+<Base titulo={marca.nome} descricao={marca.descricao} dados={[organizacao(), { '@type': 'WebSite', name: marca.nome, url: marca.site.url, inLanguage: 'pt-BR' }]}>
+  <script is:inline src="/estreia.js" slot="cabeca"></script>
+  <Hero />
+
+  <section class="destaque secao" aria-labelledby="t-destaque">
+    <div class="miolo">
+      <h2 class="titulo" id="t-destaque">{d.nome}, por dentro</h2>
+      <div class="mapa" data-surge>
+        <Image class="frasco" src={imagem(`${d.slug}-frasco`)} alt={d.alt.frasco} widths={[400, 640, 900]} sizes="(min-width: 64rem) 34rem, 80vw" quality={84} />
+        <svg class="fios" viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true"><path d="M24 14H38L46 24M76 20H63L54 33M24 44H37L46 40M76 49H64L54 45" vector-effect="non-scaling-stroke" /></svg>
+        <ul>{d.ingredientes.slice(0, 4).map((i) => <li><h3>{i.nome}</h3>{i.dose && <span class="mono">{i.dose}</span>}<p class="suave">{i.papel}</p></li>)}</ul>
+      </div>
+      <p class="centro"><a class="botao vazado" href={`/produto/${d.slug}/`}>Ver o {d.tipo.toLowerCase()} <Icone nome="seta" tamanho={16} /></a></p>
+    </div>
+  </section>
+
+  <section class="linha secao" aria-labelledby="t-linha">
+    <div class="miolo cabeca"><h2 class="titulo" id="t-linha">Um dia inteiro,<br />seis cuidados</h2>
+      <div class="setas"><button type="button" class="icone-botao" data-rola="-1" aria-label="Produtos anteriores"><Icone nome="volta" tamanho={24} /></button><button type="button" class="icone-botao" data-rola="1" aria-label="Próximos produtos"><Icone nome="seta" tamanho={24} /></button></div>
+    </div>
+    <ul class="trilho" data-trilho tabindex="0" aria-label="A linha completa, por hora do dia">
+      {produtos.map((p) => <li><a href={`/produto/${p.slug}/`}>
+        <span class="hora"><span class="mono">{p.hora}</span><span class="rotulo">{p.momento}</span></span>
+        <span class="foto"><Image src={imagem(`${p.slug}-frasco`)} alt="" widths={[320, 480, 720]} sizes="(min-width: 64rem) 24vw, (min-width: 40rem) 40vw, 72vw" quality={82} /></span>
+        <span class="pe"><span class="n">{p.nome}</span><span class="suave">{p.tipo}</span></span><span class="v">{reais(p.preco)}</span>
+      </a></li>)}
+    </ul>
+  </section>
+
+  <section class="ciencia" aria-labelledby="t-ciencia">
+    <Image class="textura" src={imagem('vespera-textura')} alt="Creme branco espalhado em uma pincelada larga, com os sulcos do pincel." widths={[600, 900, 1500]} sizes="(min-width: 64rem) 50vw, 100vw" quality={82} />
+    <div class="lado"><h2 class="titulo" id="t-ciencia">O que está no frasco, e por quê</h2>
+      <dl>{editorial.principios.map((p) => <div data-surge><dt>{p.titulo}</dt><dd class="suave">{p.texto}</dd></div>)}</dl>
+      <a class="link" href="/ciencia/">Conhecer os ingredientes</a>
+    </div>
+  </section>
+
+  <section class="secao miolo" aria-labelledby="t-rotina">
+    <h2 class="titulo" id="t-rotina">Três passos bastam</h2>
+    <ol class="rotina">{rotina.map((r) => <li data-surge>
+      <a href={`/produto/${r.p.slug}/`} tabindex="-1" aria-hidden="true"><Image src={imagem(`${r.p.slug}-cena`)} alt="" widths={[360, 560, 840]} sizes="(min-width: 48rem) 30vw, 92vw" quality={80} /></a>
+      <h3>{r.passo}</h3><p class="suave">{r.texto}</p><a class="link" href={`/produto/${r.p.slug}/`}>{r.p.nome}, {r.p.tipo.toLowerCase()}</a>
+    </li>)}</ol>
+  </section>
+
+  <section class="diario secao" aria-labelledby="t-diario"><div class="miolo">
+    <div class="cabeca"><h2 class="titulo" id="t-diario">Diário</h2><a class="link" href="/diario/">Todos os textos</a></div>
+    <ul>{artigos.map((a) => <li><Artigo artigo={a} nivel="h3" /></li>)}</ul>
+  </div></section>
+
+  <section class="carta" aria-labelledby="t-carta"><div class="miolo">
+    <h2 id="t-carta">Uma carta por mês,<br />sem pressa</h2>
+    <form data-simulado novalidate>
+      <div class="campo"><label for="email-carta">Seu e-mail</label><input id="email-carta" name="email" type="email" autocomplete="email" required /></div>
+      <label class="aceite"><input type="checkbox" name="aceite" required /><span>Aceito receber a carta e li a <a href="/privacidade/">política de privacidade</a>.</span></label>
+      <button class="botao claro">Receber a carta</button>
+      <Aviso ok="Pronto. Nesta demonstração, seu e-mail não foi enviado nem guardado." />
+    </form>
+  </div></section>
+</Base>
+<script>
+  import '../scripts/simulado';
+  const t = document.querySelector<HTMLElement>('[data-trilho]')!, b = document.querySelectorAll<HTMLButtonElement>('[data-rola]');
+  const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  b.forEach((x) => x.addEventListener('click', () => t.scrollBy({ left: Number(x.dataset.rola) * (t.querySelector('li')!.offsetWidth + 24), behavior: calmo ? 'auto' : 'smooth' })));
+  const ver = () => { b[0].disabled = t.scrollLeft < 4; b[1].disabled = t.scrollLeft > t.scrollWidth - t.clientWidth - 4; };
+  t.addEventListener('scroll', ver, { passive: true }); addEventListener('resize', ver); ver();
+</script>
+<style>
+  .destaque { background: var(--creme); } .destaque .titulo { text-align: center; }
+  .mapa { position: relative; margin-top: var(--e-3); } .frasco { width: min(80vw, 24rem); margin-inline: auto; }
+  .fios { display: none; } .mapa ul { display: grid; gap: 1.5rem; margin-top: var(--e-3); } .mapa li { border-top: 1px solid var(--cobre); padding-top: .9rem; }
+  .mapa h3 { font-size: 1.75rem; } .mapa .mono { color: var(--cobre-texto); } .mapa p { font-size: var(--t-menor); }
+  .centro { text-align: center; margin-top: var(--e-4); }
+  @media (min-width: 40rem) and (max-width: 63.99rem) { .mapa ul { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 64rem) {
+    .mapa { height: 44rem; } .frasco { position: absolute; inset: 0; width: auto; height: 100%; margin: auto; } .fios { display: block; position: absolute; inset: 0; width: 100%; height: 100%; stroke: var(--cobre); fill: none; stroke-width: 1; }
+    .mapa ul { display: block; margin: 0; } .mapa li { position: absolute; width: 21%; border: 0; padding: 0; transform: translateY(-1.05rem); }
+    .mapa li:nth-child(odd) { left: 0; text-align: right; width: 22.5%; } .mapa li:nth-child(even) { left: 77.500%; width: 22.500%; }
+    .mapa li:nth-child(1) { top: 23.300%; } .mapa li:nth-child(2) { top: 33.300%; } .mapa li:nth-child(3) { top: 73.300%; } .mapa li:nth-child(4) { top: 81.600%; }
+  }
+  .cabeca { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; }
+  .setas { display: none; } .setas button:disabled { opacity: .3; cursor: default; } @media (min-width: 48rem) { .setas { display: flex; } }
+  .trilho { display: flex; gap: 1.5rem; overflow-x: auto; scroll-snap-type: x proximity; margin-top: var(--e-4); padding: .5rem max(var(--margem), (100vw - 92rem) / 2 + var(--margem)) 1.5rem; scroll-padding-inline: max(var(--margem), (100vw - 92rem) / 2 + var(--margem)); scrollbar-width: thin; scrollbar-color: var(--cobre) transparent; }
+  .trilho li { flex: 0 0 clamp(16rem, 24vw, 23rem); scroll-snap-align: start; } .trilho a { display: grid; grid-template-columns: 1fr auto; align-items: end; text-decoration: none; }
+  .hora { grid-column: 1/-1; display: flex; align-items: baseline; gap: 1rem; padding-bottom: .9rem; position: relative; border-bottom: 1px solid var(--cobre); margin-right: -1.5rem; } .trilho li:last-child .hora { margin-right: 0; }
+  .hora::after { content: ''; position: absolute; left: 0; bottom: -4px; width: 7px; height: 7px; border-radius: 50%; background: var(--cobre); } .hora .rotulo { font-size: .6875rem; }
+  .foto { grid-column: 1/-1; background: var(--creme); margin-top: 1.5rem; padding: 7% 5%; overflow: hidden; } .foto img { width: 100%; transition: transform 1.1s var(--suave); } .trilho a:hover img { transform: translateY(-2.500%); }
+  .pe { display: grid; margin-top: 1rem; font-size: var(--t-menor); } .pe .n { font: 400 2rem/1.15 var(--serifa); } .v { font-size: var(--t-menor); }
+  .ciencia { display: grid; background: var(--nude); } .textura { width: 100%; height: 100%; object-fit: cover; max-height: 70svh; }
+  .lado { padding: var(--e-5) var(--margem); display: grid; gap: var(--e-4); justify-items: start; align-content: center; } .lado dl { display: grid; gap: 1.6rem; } .lado dt { font: 400 1.75rem/1.2 var(--serifa); } .lado dd { max-width: 28rem; }
+  @media (min-width: 64rem) { .ciencia { grid-template-columns: 1fr 1fr; } .textura { max-height: none; min-height: 46rem; } .lado { padding: var(--e-6) clamp(3rem, 7vw, 8rem); } }
+  .rotina { display: grid; gap: var(--e-4) clamp(1.5rem, 3vw, 3rem); margin-top: var(--e-4); } .rotina h3 { font-size: 2.250rem; margin-top: 1.2rem; } .rotina img { width: 100%; aspect-ratio: 4/5; object-fit: cover; } .rotina .link { margin-top: .6rem; font-size: var(--t-menor); }
+  @media (min-width: 48rem) { .rotina { grid-template-columns: repeat(3, 1fr); } .rotina li:nth-child(2) { margin-top: 5rem; } .rotina li:nth-child(3) { margin-top: 10rem; } }
+  .diario { background: var(--creme); } .diario ul { display: grid; gap: var(--e-4) 3rem; margin-top: var(--e-4); } @media (min-width: 48rem) { .diario ul { grid-template-columns: repeat(3, 1fr); } }
+  .carta { background: var(--cafe); color: var(--creme); padding-block: var(--secao); } .carta .miolo { display: grid; gap: var(--e-4); } .carta h2 { font-size: var(--t-titulo); letter-spacing: -.02em; }
+  .carta form { display: grid; gap: 1.2rem; justify-items: start; } .carta .campo { width: 100%; } .carta input:not([type='checkbox']) { background: transparent; border: 0; border-bottom: 1px solid var(--linha); padding-inline: 0; font-size: 1.25rem; } .carta .aceite input { accent-color: var(--linha); }
+  .claro { background: var(--creme); color: var(--cafe); border-color: var(--creme); } .claro:hover { color: var(--creme); } .carta :global(:focus-visible) { outline-color: var(--creme); } .carta :global(.falta) { color: #f3c1b2; }
+  @media (min-width: 64rem) { .carta .miolo { grid-template-columns: 1.2fr 1fr; } }
+</style>

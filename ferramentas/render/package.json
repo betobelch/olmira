@@ -1,0 +1,7 @@
+{
+  "name": "olmira-render",
+  "private": true,
+  "type": "module",
+  "description": "Gera as imagens da loja. Só é preciso para mudar os modelos 3D.",
+  "dependencies": { "three": "0.172.0", "three-gpu-pathtracer": "0.0.23", "three-mesh-bvh": "0.7.8" }
+}

@@ -1,0 +1,62 @@
+---
+import Icone from './Icone.astro';
+import loja from '../dados/loja.json';
+---
+<dialog id="sacola" aria-labelledby="titulo-sacola">
+  <div class="topo"><h2 id="titulo-sacola">Sacola</h2><button type="button" class="icone-botao" data-fecha aria-label="Fechar sacola"><Icone nome="fechar" /></button></div>
+  <p class="so-leitor" role="status" data-aviso-sacola></p>
+  <div class="vazia" data-vazia>
+    <p class="frase">Ainda não há nada aqui.</p><a class="botao" href="/loja/">Ver a loja</a>
+  </div>
+  <div class="cheia" data-cheia hidden>
+    <ul data-itens></ul>
+    <div class="contas">
+      <form data-frete novalidate>
+        <div class="campo"><label for="cep">CEP para o frete</label><div class="junto"><input id="cep" inputmode="numeric" autocomplete="postal-code" maxlength="9" placeholder="00000-000" aria-describedby="falta-cep" /><button class="botao vazado">Calcular</button></div><p class="falta" id="falta-cep" role="alert"></p></div>
+        <fieldset data-opcoes hidden><legend class="mono" data-regiao></legend></fieldset>
+      </form>
+      <form data-cupom novalidate>
+        <div class="campo"><label for="cupom">Cupom</label><div class="junto"><input id="cupom" autocomplete="off" autocapitalize="characters" aria-describedby="dica-cupom" /><button class="botao vazado">Aplicar</button></div><p class="mono" id="dica-cupom" role="status">Na demonstração, use {loja.cupons[0].codigo}.</p></div>
+      </form>
+      <dl data-totais>
+        <div><dt>Subtotal</dt><dd data-subtotal></dd></div>
+        <div data-linha-desconto hidden><dt>Desconto</dt><dd data-desconto></dd></div>
+        <div><dt>Frete simulado</dt><dd data-valor-frete></dd></div>
+        <div class="total"><dt>Total</dt><dd data-total></dd></div>
+      </dl>
+      <a class="botao largo" href="/checkout/">Ir para o checkout <Icone nome="seta" tamanho={16} /></a>
+      <p class="mono fim">Demonstração: nada será cobrado.</p>
+    </div>
+  </div>
+  <template id="item-sacola">
+    <li>
+      <img width="80" height="100" alt="" />
+      <div class="meio"><a class="nome"></a><p class="mono detalhe"></p>
+        <div class="qtd"><button type="button" class="menos"><Icone nome="menos" tamanho={14} /></button><span class="n"></span><button type="button" class="mais"><Icone nome="mais" tamanho={14} /></button></div>
+      </div>
+      <div class="fim-item"><span class="valor"></span><button type="button" class="tirar">Remover</button></div>
+    </li>
+  </template>
+</dialog>
+<style is:global>
+  #sacola { position: fixed; inset: 0 0 0 auto; width: min(30rem, 100%); height: 100%; background: var(--creme); overflow-y: auto; overscroll-behavior: contain; }
+  #sacola[open] { animation: desliza .55s var(--suave); } @keyframes desliza { from { transform: translateX(100%); } }
+  #sacola .topo { position: sticky; top: 0; z-index: 1; display: flex; justify-content: space-between; align-items: center; background: var(--creme); padding: 1.1rem 1.5rem; }
+  #sacola h2 { font-size: 2.25rem; color: var(--taupe); }
+  #sacola .vazia { display: grid; gap: 1.5rem; justify-items: start; padding: 1.5rem; }
+  #sacola .cheia { padding: 0 1.5rem 2rem; }
+  #sacola li { display: grid; grid-template-columns: 5rem 1fr auto; gap: 1rem; padding: 1.1rem 0; border-top: 1px solid var(--linha); }
+  #sacola li img { background: var(--pessego); }
+  #sacola .nome { font: 400 1.5rem/1.1 var(--serifa); text-decoration: none; }
+  .qtd { display: inline-flex; align-items: center; border: 1px solid var(--contorno); border-radius: var(--pilula); margin-top: .5rem; }
+  .qtd button { width: 2.5rem; height: 2.5rem; display: grid; place-items: center; border-radius: 50%; } .qtd button:disabled { opacity: .35; cursor: default; }
+  .qtd .n { min-width: 1.5rem; text-align: center; font: 400 .875rem/1 var(--mono); }
+  #sacola .fim-item { display: flex; flex-direction: column; justify-content: space-between; align-items: flex-end; font-size: var(--t-menor); }
+  #sacola .tirar { text-decoration: underline; text-decoration-color: var(--cobre); text-underline-offset: .3em; font-size: var(--t-nota); padding: .6rem 0; }
+  #sacola .contas { display: grid; gap: 1.4rem; border-top: 1px solid var(--linha); padding-top: 1.4rem; }
+  .junto { display: grid; grid-template-columns: 1fr auto; gap: .6rem; } .junto .botao { min-height: 3.125rem; padding-inline: 1.3rem; }
+  .opcao-frete { display: flex; gap: .8rem; align-items: center; padding: .55rem 0; font-size: var(--t-menor); cursor: pointer; } .opcao-frete input { width: 1.1rem; height: 1.1rem; accent-color: var(--cafe); margin: 0; } .opcao-frete span:last-child { margin-left: auto; }
+  #sacola fieldset { border: 0; padding: .8rem 0 0; }
+  [data-totais] { display: grid; gap: .35rem; font-size: var(--t-menor); } [data-totais] div { display: flex; justify-content: space-between; gap: 1rem; } [data-totais] dd { text-align: right; } [data-totais] .total { font-size: 1.25rem; padding-top: .7rem; margin-top: .35rem; border-top: 1px solid var(--linha); }
+  .largo { width: 100%; } .fim { text-align: center; }
+</style>

@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import Vitrine from '../components/Vitrine.astro';
+import { catalogo } from '../lib/catalogo';
+const produtos = await catalogo.listar();
+---
+<Base titulo="Favoritos" descricao="Os produtos que você guardou neste navegador." indexar={false}>
+  <div class="miolo"><h1 class="titulo-pagina">Favoritos</h1><div data-nenhum><p class="frase">Toque no coração de um produto para guardá-lo aqui.</p><a class="botao" href="/loja/">Ver a loja</a></div>
+    <ul data-guardados>{produtos.map((p) => <li data-slug={p.slug} hidden><Vitrine produto={p} /></li>)}</ul></div>
+</Base>
+<script>
+  import { aoMudar, estado } from '../scripts/estado';
+  aoMudar(() => { const f = estado.favoritos; document.querySelectorAll<HTMLElement>('[data-guardados] li').forEach((li) => { li.hidden = !f.includes(li.dataset.slug!); }); document.querySelector<HTMLElement>('[data-nenhum]')!.hidden = f.length > 0; });
+</script>
+<style>h1 { padding-block: clamp(1.5rem, 4vw, 4rem) var(--e-4); } [data-nenhum] { display: grid; gap: 1.5rem; justify-items: start; } ul { display: grid; gap: var(--e-5) clamp(1.5rem, 4vw, 4.5rem); padding-bottom: var(--secao); } @media (min-width: 40rem) { ul { grid-template-columns: 1fr 1fr; } } @media (min-width: 64rem) { ul { grid-template-columns: repeat(3, 1fr); } }</style>

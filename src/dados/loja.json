@@ -1,0 +1,15 @@
+{
+  "cupons": [{ "codigo": "BOASVINDAS", "desconto": 0.1, "texto": "10% nos produtos" }],
+  "freteGratisAcimaDe": 60000,
+  "quantidadeMaxima": 9,
+  "frete": {
+    "origem": "São Paulo, SP",
+    "regioes": [
+      { "prefixos": ["0", "1"], "nome": "São Paulo", "economico": [1690, 3], "expresso": [2990, 1] },
+      { "prefixos": ["2", "3"], "nome": "Rio de Janeiro, Espírito Santo e Minas Gerais", "economico": [2190, 4], "expresso": [3890, 2] },
+      { "prefixos": ["8", "9"], "nome": "Região Sul", "economico": [2390, 5], "expresso": [4290, 2] },
+      { "prefixos": ["7"], "nome": "Centro-Oeste e parte do Norte", "economico": [2890, 7], "expresso": [5490, 3] },
+      { "prefixos": ["4", "5", "6"], "nome": "Nordeste e Norte", "economico": [3290, 8], "expresso": [6290, 4] }
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import marca from '../dados/marca.json';
+import editorial from '../dados/editorial.json';
+import { catalogo } from '../lib/catalogo';
+import { imagem } from '../lib/imagens';
+const nomes = Object.fromEntries((await catalogo.listar()).map((p) => [p.slug, p.nome]));
+---
+<Base titulo="Ciência" descricao={`O que são e para que servem os ingredientes da ${marca.nome}, em linguagem simples e sem promessa de resultado.`}>
+  <div class="miolo abre"><h1 class="titulo-pagina">Ciência em<br />voz baixa</h1><p class="frase">Um cosmético cuida da aparência e do conforto da pele. É isso que dizemos, e é isso que explicamos aqui.</p></div>
+  <div class="texturas">{['aurora', 'orvalho', 'ocaso'].map((s, i) => <Image src={imagem(`${s}-textura`)} alt={['Gotas de sérum translúcido.', 'Gotas finas de tônico.', 'Poças de óleo âmbar.'][i]} widths={[400, 700, 1100]} sizes="(min-width: 48rem) 33vw, 100vw" quality={80} loading="eager" />)}</div>
+  <section class="miolo secao" aria-labelledby="t-principios"><h2 class="titulo" id="t-principios">Como decidimos</h2><dl class="principios">{editorial.principios.map((p) => <div><dt>{p.titulo}</dt><dd class="suave">{p.texto}</dd></div>)}</dl></section>
+  <section class="glossario secao" aria-labelledby="t-ingredientes"><div class="miolo"><h2 class="titulo" id="t-ingredientes">Ingredientes, um por um</h2>
+    <ul>{editorial.ingredientes.map((i) => <li><h3>{i.nome}</h3><p class="mono">{i.origem}</p><p>{i.texto}</p><p class="em">{i.em.map((s) => <a class="link" href={`/produto/${s}/`}>{nomes[s]}</a>)}</p></li>)}</ul>
+    <p class="suave nota">Conteúdo informativo de uma loja demonstrativa. Não substitui a orientação de um dermatologista.</p></div></section>
+</Base>
+<style>
+  .abre { padding-block: clamp(1.5rem, 4vw, 4rem) var(--e-5); display: grid; gap: var(--e-3); } .frase { max-width: 34rem; } .texturas { display: grid; } .texturas img { width: 100%; aspect-ratio: 5/4; object-fit: cover; }
+  .texturas img:not(:first-child) { display: none; } @media (min-width: 48rem) { .texturas { grid-template-columns: repeat(3, 1fr); } .texturas img:not(:first-child) { display: block; } .abre { grid-template-columns: 1.6fr 1fr; align-items: end; } }
+  .principios { display: grid; gap: var(--e-3) var(--e-4); margin-top: var(--e-4); } dt { font: 400 2rem/1.15 var(--serifa); margin-bottom: .5rem; } @media (min-width: 48rem) { .principios { grid-template-columns: repeat(3, 1fr); } }
+  .glossario { background: var(--creme); } .glossario ul { margin-top: var(--e-4); } .glossario li { display: grid; gap: .5rem 2rem; padding: 1.75rem 0; border-top: 1px solid var(--linha); } .glossario h3 { font-size: 2rem; } .em { display: flex; gap: 1.2rem; font-size: var(--t-menor); } .nota { font-size: var(--t-menor); margin-top: var(--e-3); }
+  @media (min-width: 64rem) { .glossario li { grid-template-columns: 1.2fr 1fr 2fr .8fr; align-items: baseline; } }
+</style>

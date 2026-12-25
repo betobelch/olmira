@@ -1,0 +1,7 @@
+{
+  "aviso": "Textos de exemplo, escritos para mostrar o espaço das avaliações. Devem ser trocados pelas opiniões reais de clientes da marca.",
+  "itens": [
+    { "titulo": "Exemplo de avaliação sobre a textura", "texto": "Aqui entra o que a cliente achou da textura e de como o produto se espalha.", "autor": "Cliente de exemplo 1" },
+    { "titulo": "Exemplo de avaliação sobre o uso diário", "texto": "Aqui entra um relato sobre a rotina: em que momento usa e como combina com os outros passos.", "autor": "Cliente de exemplo 2" }
+  ]
+}

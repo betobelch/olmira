@@ -1,0 +1,5 @@
+---
+interface Props { ok: string }
+---
+<p class="aviso-form" role="status" data-ok={Astro.props.ok}></p>
+<style>.aviso-form:empty { display: none; }</style>

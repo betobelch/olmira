@@ -1,0 +1,36 @@
+{
+  "name": "olmira",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "tipos": "astro check",
+    "test": "node --test",
+    "verificar": "node ferramentas/verificar.mjs",
+    "capturas": "node ferramentas/capturas.mjs",
+    "render": "node ferramentas/render/renderizar.mjs"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource-variable/cormorant-garamond": "^5.3.1",
+    "@fontsource-variable/jost": "^5.3.1",
+    "@fontsource/dm-mono": "^5.3.1",
+    "astro": "^7.5.3",
+    "motion": "^15.0.3",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/node": "^26.6.12",
+    "axe-core": "^4.14.1",
+    "playwright-core": "^1.66.1",
+    "typescript": "^6.0.3"
+  }
+}

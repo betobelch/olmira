@@ -1,0 +1,6 @@
+---
+import { reais } from '../lib/dinheiro';
+interface Props { preco: number; anterior?: number }
+const { preco, anterior } = Astro.props;
+---
+<span class:list={['preco', { promo: anterior }]}>{anterior && <><span class="so-leitor">De</span><s>{reais(anterior)}</s><span class="so-leitor">por</span></>}<b>{reais(preco)}</b></span>

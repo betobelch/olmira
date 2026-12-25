@@ -1,0 +1,15 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import { imagem } from '../lib/imagens';
+interface Props { artigo: CollectionEntry<'diario'>; nivel?: 'h2' | 'h3'; grande?: boolean }
+const { artigo: a, nivel: H = 'h2', grande = false } = Astro.props;
+---
+<article class:list={{ grande }}>
+  <a href={`/diario/${a.id}/`} tabindex="-1" aria-hidden="true"><Image src={imagem(`${a.data.produto}-textura`)} alt="" widths={[360, 640, 1100]} sizes={grande ? '(min-width: 64rem) 55vw, 92vw' : '(min-width: 48rem) 30vw, 92vw'} quality={80} loading={grande ? 'eager' : 'lazy'} /></a>
+  <div><H><a href={`/diario/${a.id}/`}>{a.data.titulo}</a></H><p class="suave">{a.data.resumo}</p><p class="mono">{a.data.data.toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', timeZone: 'UTC' })}, {a.data.leitura} min</p></div>
+</article>
+<style>
+  img { width: 100%; aspect-ratio: 5/4; object-fit: cover; } h2, h3 { font-size: 2rem; margin: 1.1rem 0 .5rem; } h2 a, h3 a { text-decoration: none; } h2 a:hover, h3 a:hover { color: var(--cobre-texto); } .mono { margin-top: .7rem; }
+  @media (min-width: 64rem) { .grande { display: grid; grid-template-columns: 1.5fr 1fr; gap: var(--e-5); align-items: center; } .grande h2 { font-size: 3.75rem; } }
+</style>

@@ -1,0 +1,23 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Vitrine from '../../components/Vitrine.astro';
+import { catalogo } from '../../lib/catalogo';
+import { imagem } from '../../lib/imagens';
+import { organizacao, trilha } from '../../lib/schema';
+export async function getStaticPaths() { return (await getCollection('diario')).map((a) => ({ params: { id: a.id }, props: { a } })); }
+const { a } = Astro.props, { Content } = await render(a), p = await catalogo.buscar(a.data.produto), quando = a.data.data.toISOString().slice(0, 10);
+---
+<Base titulo={a.data.titulo} descricao={a.data.resumo} dados={[{ '@type': 'BlogPosting', headline: a.data.titulo, description: a.data.resumo, datePublished: quando, inLanguage: 'pt-BR', author: organizacao(), publisher: organizacao() }, trilha([['Início', '/'], ['Diário', '/diario/'], [a.data.titulo, `/diario/${a.id}/`]])]}>
+  <article class="miolo">
+    <header><p class="mono"><a href="/diario/">Diário</a> / <time datetime={quando}>{a.data.data.toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}</time></p><h1 class="titulo-pagina">{a.data.titulo}</h1><p class="frase">{a.data.resumo}</p></header>
+    <Image src={imagem(`${p.slug}-textura`)} alt={p.alt.textura} widths={[500, 900, 1500]} sizes="92vw" quality={82} loading="eager" fetchpriority="high" />
+    <div class="corpo"><div class="prosa"><Content /></div><aside aria-label="Produto citado"><Vitrine produto={p} /></aside></div>
+  </article>
+</Base>
+<style>
+  header { padding-block: 1.2rem var(--e-4); display: grid; gap: 1.2rem; } .miolo > :global(img) { width: 100%; height: min(60svh, 60vw); object-fit: cover; }
+  .corpo { display: grid; gap: var(--e-5); padding-block: var(--e-5) var(--secao); } .prosa { max-width: 38rem; font-size: 1.1875rem; } .prosa :global(h2) { font-size: 2.25rem; margin: 2.2em 0 .5em; margin-top: 2.75rem; } .prosa :global(p + p) { margin-top: 1rem; } .prosa :global(em) { font-style: normal; font-size: var(--t-menor); color: var(--cafe-suave); display: block; margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--linha); } .prosa :global(strong) { font-weight: 500; }
+  aside { max-width: 20rem; } @media (min-width: 64rem) { .corpo { grid-template-columns: 1fr 20rem; justify-content: space-between; } .prosa { margin-left: 14%; } }
+</style>

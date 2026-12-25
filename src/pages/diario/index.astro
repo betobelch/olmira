@@ -1,0 +1,11 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Artigo from '../../components/Artigo.astro';
+import marca from '../../dados/marca.json';
+const [novo, ...resto] = (await getCollection('diario')).sort((a, b) => +b.data.data - +a.data.data);
+---
+<Base titulo="Diário" descricao={`Textos curtos sobre rotina de cuidados com a pele, no diário da ${marca.nome}.`}>
+  <div class="miolo"><h1 class="titulo-pagina">Diário</h1><Artigo artigo={novo} grande /><ul>{resto.map((a) => <li><Artigo artigo={a} /></li>)}</ul></div>
+</Base>
+<style>h1 { padding-block: clamp(1.5rem, 4vw, 4rem) var(--e-4); } ul { display: grid; gap: var(--e-5) var(--e-4); padding-block: var(--e-5) var(--secao); } @media (min-width: 48rem) { ul { grid-template-columns: 1fr 1fr; } }</style>

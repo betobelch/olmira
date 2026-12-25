@@ -1,0 +1,13 @@
+---
+// Conjunto único de ícones, traço de 1.25.
+const d = {
+  busca: 'M10.500 17.500a7 7 0 1 0 0-14 7 7 0 0 0 0 14ZM15.700 15.700 21 21',
+  coracao: 'M12 20C5.500 15.600 3 12.300 3 8.900 3 6.200 5.100 4.200 7.600 4.200c1.900 0 3.500 1 4.400 2.700.9-1.700 2.500-2.700 4.400-2.700 2.500 0 4.600 2 4.600 4.700 0 3.400-2.500 6.700-9 11.100Z',
+  sacola: 'M4.500 8h15l1 13h-17ZM8.500 10.500V7a3.500 3.500 0 0 1 7 0v3.500',
+  menu: 'M3 8.500h18M3 15.500h18', fechar: 'M5 5l14 14M19 5 5 19', seta: 'M3 12h18M15 6l6 6-6 6', volta: 'M21 12H3M9 6l-6 6 6 6',
+  mais: 'M12 5v14M5 12h14', menos: 'M5 12h14', lupa: 'M4 9V4h5M20 15v5h-5M4 4l6 6M20 20l-6-6',
+} as const;
+interface Props { nome: keyof typeof d; tamanho?: number }
+const { nome, tamanho = 20 } = Astro.props;
+---
+<svg width={tamanho} height={tamanho} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={d[nome]} /></svg>

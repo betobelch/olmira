@@ -1,0 +1,73 @@
+---
+import Base from '../layouts/Base.astro';
+import marca from '../dados/marca.json';
+---
+<Base titulo="Checkout" descricao={`Checkout simulado da ${marca.nome}. Nenhuma compra é realizada.`} indexar={false}>
+  <div class="miolo">
+    <h1 class="titulo">Finalizar pedido</h1>
+    <p class="recado"><strong>Isto é uma demonstração.</strong> Nada é cobrado e o que você digitar não sai desta página nem fica guardado. <button type="button" class="link" data-exemplo>Preencher com dados de exemplo</button></p>
+    <div data-sem hidden><p class="frase">Sua sacola está vazia.</p><a class="botao" href="/loja/">Ver a loja</a></div>
+    <noscript><p class="frase">O checkout simulado precisa de JavaScript.</p></noscript>
+    <form data-checkout novalidate hidden>
+      <div class="partes">
+        <fieldset><legend>Entrega</legend><div class="campos">
+          <div class="campo seis"><label for="c-nome">Nome completo</label><input id="c-nome" autocomplete="off" required maxlength="120" /></div>
+          <div class="campo seis"><label for="c-email">E-mail</label><input id="c-email" type="email" autocomplete="off" required /></div>
+          <div class="campo dois"><label for="c-cep">CEP</label><input id="c-cep" inputmode="numeric" autocomplete="off" pattern="\d{5}-?\d{3}" maxlength="9" required data-erro="Digite um CEP com 8 números." /></div>
+          <div class="campo quatro"><label for="c-rua">Rua</label><input id="c-rua" autocomplete="off" required /></div>
+          <div class="campo dois"><label for="c-num">Número</label><input id="c-num" autocomplete="off" required /></div>
+          <div class="campo quatro"><label for="c-cidade">Cidade e estado</label><input id="c-cidade" autocomplete="off" required /></div>
+        </div></fieldset>
+        <fieldset data-opcoes hidden><legend>Frete</legend><p class="mono" data-regiao></p></fieldset>
+        <fieldset><legend>Pagamento</legend>
+          <div class="meios">{[['pix', 'Pix'], ['cartao', 'Cartão'], ['boleto', 'Boleto']].map(([v, n], i) => <label class="opcao-frete"><input type="radio" name="pagamento" value={v} checked={i === 0} /><span>{n}</span></label>)}</div>
+          <div class="amostra" data-meio="pix"><p>Aqui apareceriam o QR Code e o código para copiar, gerados pelo provedor de pagamento.</p></div>
+          <div class="amostra" data-meio="cartao" hidden><div class="cartao" aria-hidden="true"><span>{marca.nome}</span><span class="mono">•••• •••• •••• ••••</span></div><p>Os dados do cartão seriam pedidos no ambiente seguro do provedor de pagamento. Esta demonstração não tem campos de cartão.</p></div>
+          <div class="amostra" data-meio="boleto" hidden><p>O boleto seria gerado depois da confirmação, com vencimento em três dias úteis.</p></div>
+        </fieldset>
+      </div>
+      <aside aria-labelledby="t-resumo"><h2 id="t-resumo">Resumo</h2><ul data-lista></ul>
+        <dl data-totais><div><dt>Subtotal</dt><dd data-subtotal></dd></div><div data-linha-desconto hidden><dt>Desconto</dt><dd data-desconto></dd></div><div><dt>Frete simulado</dt><dd data-valor-frete></dd></div><div class="total"><dt>Total</dt><dd data-total></dd></div></dl>
+        <button class="botao largo">Concluir demonstração</button><p class="mono">Nenhuma compra é realizada.</p></aside>
+    </form>
+  </div>
+</Base>
+<script>
+  import { calcularFrete } from '../lib/sacola';
+  import { reais } from '../lib/dinheiro';
+  import { aoMudar, estado, produtos } from '../scripts/estado';
+  import { contas, mascaraCep, pintarFrete, pintarTotais } from '../scripts/resumo';
+  import { validar } from '../scripts/simulado';
+  const f = document.querySelector<HTMLFormElement>('[data-checkout]')!, cep = document.querySelector<HTMLInputElement>('#c-cep')!, op = f.querySelector<HTMLFieldSetElement>('[data-opcoes]')!, lista = f.querySelector('[data-lista]')!;
+  let saindo = false;
+  mascaraCep(cep); cep.value = estado.entrega?.cep ?? '';
+  let preferida = estado.entrega?.opcao ?? 'economico'; // a escolha de frete sobrevive à troca do CEP
+  const usarCep = () => { preferida = estado.entrega?.opcao ?? preferida; if (calcularFrete(cep.value, 0)) { if (estado.entrega?.cep !== cep.value) estado.entrega = { cep: cep.value, opcao: preferida }; } else if (estado.entrega) estado.entrega = null; };
+  cep.addEventListener('input', usarCep);
+  aoMudar(() => {
+    if (saindo) return; const { itens } = contas(); f.hidden = !itens.length; document.querySelector<HTMLElement>('[data-sem]')!.hidden = itens.length > 0;
+    lista.replaceChildren(...itens.map((i) => { const p = produtos.find((x) => x.slug === i.slug)!, li = document.createElement('li'), a = document.createElement('span'), b = document.createElement('span'); a.textContent = `${i.qtd} × ${p.nome}, ${p.tipo.toLowerCase()}`; b.textContent = reais(p.preco * i.qtd); li.append(a, b); return li; }));
+    pintarFrete(op, 'frete-checkout'); pintarTotais(f);
+  });
+  f.querySelectorAll<HTMLInputElement>('[name=pagamento]').forEach((r) => r.addEventListener('change', () => f.querySelectorAll<HTMLElement>('[data-meio]').forEach((m) => { m.hidden = m.dataset.meio !== r.value; })));
+  document.querySelector('[data-exemplo]')!.addEventListener('click', () => {
+    Object.entries({ 'c-nome': 'Cliente de Exemplo', 'c-email': 'cliente@exemplo.com', 'c-cep': '01310-100', 'c-rua': 'Rua das Amostras', 'c-num': '100', 'c-cidade': 'São Paulo, SP' }).forEach(([id, v]) => { (document.getElementById(id) as HTMLInputElement).value = v; }); usarCep();
+  });
+  f.addEventListener('submit', (e) => {
+    e.preventDefault(); const ruim = validar(f); if (ruim) { ruim.focus(); return; }
+    const { itens, t, opcao } = contas(), meio = new FormData(f).get('pagamento');
+    // só o resumo do pedido segue adiante; nome, e-mail e endereço são descartados
+    const pedido = { numero: `DEMO-${String(Math.floor(Math.random() * 9e4) + 1e4)}`, itens, t, dias: opcao!.dias, meio };
+    try { sessionStorage.setItem('olmira:pedido', JSON.stringify(pedido)); } catch { /* a confirmação aparece sem o resumo */ }
+    saindo = true; estado.sacola = []; estado.cupom = null; location.assign('/pedido-confirmado/');
+  });
+</script>
+<style>
+  h1 { padding-top: clamp(1.5rem, 4vw, 3.5rem); } .recado { margin-block: 1.2rem var(--e-4); max-width: 46rem; } .recado strong { font-weight: 500; } [data-sem] { display: grid; gap: 1.5rem; justify-items: start; padding-bottom: var(--secao); }
+  form { display: grid; gap: var(--e-4); padding-bottom: var(--secao); } .partes { display: grid; gap: var(--e-4); min-width: 0; } fieldset { border: 0; border-top: 1px solid var(--linha); padding: 1.2rem 0 0; min-width: 0; } legend { font: 400 2rem/1.2 var(--serifa); padding: 0 1rem 0 0; }
+  .campos { display: grid; gap: 1.1rem; } @media (min-width: 40rem) { .campos { grid-template-columns: repeat(6, 1fr); } .seis { grid-column: span 6; } .quatro { grid-column: span 4; } .dois { grid-column: span 2; } }
+  .meios { display: flex; flex-wrap: wrap; gap: 0 2rem; } .amostra { background: var(--creme); padding: 1.4rem; margin-top: .8rem; display: grid; gap: 1.2rem; } .cartao { width: 15rem; aspect-ratio: 1.586; background: linear-gradient(135deg, #d9a68c, var(--cobre)); display: flex; flex-direction: column; justify-content: space-between; padding: 1rem; font: 500 1.3rem/1 var(--serifa); text-transform: uppercase; } .cartao .mono { color: var(--cafe); }
+  aside { background: var(--creme); padding: 1.6rem; align-self: start; display: grid; gap: 1.2rem; } aside h2 { font-size: 2rem; } aside ul { display: grid; gap: .5rem; font-size: var(--t-menor); } aside li { display: flex; justify-content: space-between; gap: 1rem; } aside li :last-child { white-space: nowrap; } aside dl { border-top: 1px solid var(--linha); padding-top: 1rem; } aside .mono { text-align: center; }
+  @media (min-width: 64rem) { form { grid-template-columns: 1fr 24rem; gap: var(--e-5); } aside { position: sticky; top: calc(var(--barra) + 1rem); } }
+</style>
+<style is:global>[data-checkout] aside li { display: flex; justify-content: space-between; gap: 1rem; }</style>

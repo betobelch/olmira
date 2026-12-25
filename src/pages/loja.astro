@@ -1,0 +1,52 @@
+---
+import Base from '../layouts/Base.astro';
+import Vitrine from '../components/Vitrine.astro';
+import marca from '../dados/marca.json';
+import { catalogo } from '../lib/catalogo';
+import { trilha } from '../lib/schema';
+const produtos = await catalogo.listar();
+const categorias = [...new Set(produtos.map((p) => p.categoria))], peles = [...new Set(produtos.flatMap((p) => p.pele))].sort();
+---
+<Base titulo="Loja" descricao={`Os seis produtos da ${marca.nome}, com filtro por categoria e tipo de pele. Loja demonstrativa, com produtos fictícios.`} dados={[trilha([['Início', '/'], ['Loja', '/loja/']]), { '@type': 'ItemList', itemListElement: produtos.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: new URL(`/produto/${p.slug}/`, Astro.site).href })) }]}>
+  <div class="miolo">
+    <h1 class="titulo-pagina">Loja</h1>
+    <form class="filtros" data-filtros aria-label="Filtrar produtos">
+      <fieldset><legend class="so-leitor">Categoria</legend>{['', ...categorias].map((c) => <label class="aba"><input type="radio" name="categoria" value={c} checked={!c} /><span>{c || 'Todos'}</span></label>)}</fieldset>
+      <div class="escolhas">
+        <label><span>Pele</span><select name="pele"><option value="">Todas</option>{peles.map((p) => <option>{p}</option>)}</select></label>
+        <label><span>Ordem</span><select name="ordem"><option value="">Do dia para a noite</option><option value="menor">Menor preço</option><option value="maior">Maior preço</option><option value="novos">Lançamentos</option></select></label>
+      </div>
+    </form>
+    <p class="mono" role="status" data-total>{produtos.length} produtos</p>
+    <ul class="grade" data-grade>{produtos.map((p, i) => <li data-categoria={p.categoria} data-pele={p.pele.join('|')} data-preco={p.preco} data-data={p.lancamento} data-ordem={i}><Vitrine produto={p} prioridade={i < 3} /></li>)}</ul>
+    <div class="nada" data-nada hidden><p class="frase">Nenhum produto com essa combinação.</p><button type="button" class="botao vazado" data-limpar>Limpar filtros</button></div>
+  </div>
+</Base>
+<script>
+  const f = document.querySelector<HTMLFormElement>('[data-filtros]')!, g = document.querySelector('[data-grade]')!, itens = [...g.children] as HTMLElement[];
+  const campos = ['categoria', 'pele', 'ordem'];
+  const q = new URLSearchParams(location.search);
+  campos.forEach((c) => { const v = q.get(c), e = f.elements.namedItem(c) as RadioNodeList | HTMLSelectElement; if (v) { e.value = v; if (e.value !== v) e.value = ''; } });
+  function aplicar(gravar = true) {
+    const d = new FormData(f), cat = d.get('categoria'), pele = d.get('pele') as string, ordem = d.get('ordem'); let n = 0;
+    itens.forEach((i) => { i.hidden = !((!cat || i.dataset.categoria === cat) && (!pele || i.dataset.pele!.split('|').includes(pele))); if (!i.hidden) n++; });
+    const num = (i: HTMLElement) => ordem === 'menor' ? +i.dataset.preco! : ordem === 'maior' ? -i.dataset.preco! : ordem === 'novos' ? -Date.parse(i.dataset.data!) : +i.dataset.ordem!;
+    g.append(...[...itens].sort((a, b) => num(a) - num(b)));
+    document.querySelector('[data-total]')!.textContent = `${n} ${n === 1 ? 'produto' : 'produtos'}`; document.querySelector<HTMLElement>('[data-nada]')!.hidden = n > 0;
+    if (gravar) { const p = new URLSearchParams(); campos.forEach((c) => { if (d.get(c)) p.set(c, String(d.get(c))); }); history.replaceState(null, '', p.size ? `?${p}` : location.pathname); }
+  }
+  f.addEventListener('change', () => aplicar()); f.addEventListener('submit', (e) => e.preventDefault());
+  document.querySelector('[data-limpar]')!.addEventListener('click', () => { f.reset(); aplicar(); f.querySelector<HTMLElement>('input:checked')!.focus(); });
+  aplicar(false);
+</script>
+<style>
+  h1 { padding-top: clamp(1.5rem, 4vw, 4rem); }
+  .filtros { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 2rem; margin-top: var(--e-3); padding-bottom: 1rem; border-bottom: 1px solid var(--linha); }
+  fieldset { border: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 1.6rem; } .aba { position: relative; cursor: pointer; } .aba input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+  .aba span { display: block; padding: .6rem 0; border-bottom: 1px solid transparent; } .aba input:checked + span { border-color: var(--cobre); } .aba:hover span { border-color: var(--contorno); } .aba input:focus-visible + span { outline: 2px solid var(--cafe); outline-offset: 4px; }
+  .escolhas { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; } .escolhas label { display: flex; align-items: center; gap: .6rem; font-size: var(--t-menor); } .escolhas span { color: var(--cafe-suave); }
+  select { min-height: 2.75rem; padding: 0 .4rem; background: transparent; border: 0; border-bottom: 1px solid var(--contorno); border-radius: 0; } .mono { margin-top: 1rem; }
+  .grade { display: grid; gap: clamp(3rem, 6vw, 6rem) clamp(1.5rem, 4vw, 4.5rem); margin-top: var(--e-3); padding-bottom: var(--secao); } .nada { display: grid; gap: 1.5rem; justify-items: start; padding-bottom: var(--secao); }
+  @media (min-width: 40rem) { .grade { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 64rem) { .grade { grid-template-columns: repeat(3, 1fr); } }
+</style>

@@ -1,0 +1,87 @@
+[
+  {
+    "slug": "alba", "nome": "Alba", "tipo": "Gel de limpeza", "hora": "06h30", "momento": "Primeira água",
+    "volume": "150 ml", "preco": 18900, "categoria": "Limpeza", "pele": ["Mista", "Oleosa", "Normal"], "lancamento": "2026-03-10",
+    "resumo": "Limpa sem pressa e deixa a pele com sensação de frescor.",
+    "descricao": "Um gel denso que vira espuma fina em contato com a água. Remove a oleosidade e os resíduos do dia sem deixar aquela sensação de repuxar.",
+    "uso": ["Molhe o rosto com água morna.", "Aplique uma pequena quantidade em movimentos circulares, evitando os olhos.", "Enxágue e seque com toques leves de toalha."],
+    "ingredientes": [
+      { "nome": "Glicerina vegetal", "papel": "Ajuda a manter a hidratação durante a limpeza." },
+      { "nome": "Água de arroz", "papel": "Contribui para a sensação de maciez." },
+      { "nome": "Tensoativo de coco", "papel": "Forma espuma fina e limpa com suavidade." }
+    ],
+    "combina": ["orvalho", "aurora", "vespera"],
+    "alt": { "frasco": "Frasco alto e creme do gel de limpeza Alba, com válvula de metal acobreado.", "cena": "Gel de limpeza Alba sobre um pedestal rosado.", "textura": "Gel claro e brilhante espalhado em espiral." }
+  },
+  {
+    "slug": "orvalho", "nome": "Orvalho", "tipo": "Tônico facial", "hora": "06h40", "momento": "Pele desperta",
+    "volume": "200 ml", "preco": 14900, "precoAnterior": 17900, "categoria": "Tratamento", "pele": ["Seca", "Normal", "Mista", "Sensível"], "lancamento": "2026-03-10",
+    "resumo": "Uma camada leve de água que prepara a pele para o que vem depois.",
+    "descricao": "Tônico sem álcool, com textura de água. Devolve a sensação de conforto depois da limpeza e ajuda os próximos passos a se espalharem melhor.",
+    "uso": ["Com o rosto limpo, coloque algumas gotas na palma das mãos.", "Pressione no rosto e no pescoço, sem esfregar.", "Espere um minuto antes do sérum."],
+    "ingredientes": [
+      { "nome": "Água de rosas", "papel": "Perfuma de leve e refresca." },
+      { "nome": "Pantenol", "papel": "Ajuda a hidratar e a acalmar a sensação de ressecamento." },
+      { "nome": "Betaína", "papel": "Ajuda a reter água na superfície da pele." }
+    ],
+    "combina": ["alba", "aurora", "zenite"],
+    "alt": { "frasco": "Garrafa translúcida cor de pêssego do tônico Orvalho, com tampa esférica de metal acobreado.", "cena": "Tônico Orvalho sobre um pedestal rosado.", "textura": "Muitas gotas pequenas e transparentes sobre fundo pêssego." }
+  },
+  {
+    "slug": "aurora", "nome": "Aurora", "tipo": "Sérum facial", "hora": "07h00", "momento": "Luz que chega",
+    "volume": "30 ml", "preco": 32900, "categoria": "Tratamento", "pele": ["Seca", "Normal", "Mista", "Oleosa"], "lancamento": "2026-09-02",
+    "resumo": "Poucas gotas para uma pele com aparência descansada.",
+    "descricao": "Sérum leve, de absorção rápida, com quatro ingredientes em concentração declarada. Ajuda a hidratar e a uniformizar a aparência da pele com o uso contínuo.",
+    "uso": ["Aplique de três a quatro gotas no rosto limpo e tonificado.", "Espalhe do centro para fora, incluindo o pescoço.", "Siga com o protetor pela manhã ou com o creme à noite."],
+    "ingredientes": [
+      { "nome": "Niacinamida", "dose": "4%", "papel": "Ajuda a uniformizar a aparência da pele." },
+      { "nome": "Ácido hialurônico", "dose": "1%", "papel": "Ajuda a hidratar a superfície da pele." },
+      { "nome": "Vitamina E", "dose": "0,5%", "papel": "Tem ação antioxidante na fórmula." },
+      { "nome": "Extrato de peônia", "dose": "0,3%", "papel": "Contribui para a sensação de pele macia." }
+    ],
+    "combina": ["orvalho", "zenite", "vespera"],
+    "alt": { "frasco": "Frasco de vidro pêssego do sérum Aurora, com conta-gotas creme e anel de metal acobreado.", "cena": "Sérum Aurora sobre um pedestal rosado.", "textura": "Gotas de sérum translúcido em tamanhos diferentes." }
+  },
+  {
+    "slug": "zenite", "nome": "Zênite", "tipo": "Protetor diário", "hora": "12h00", "momento": "Sol alto",
+    "volume": "40 ml", "preco": 21900, "categoria": "Proteção", "pele": ["Seca", "Normal", "Mista", "Oleosa", "Sensível"], "lancamento": "2026-11-05",
+    "resumo": "Textura fluida, acabamento natural, para reaplicar sem pesar.",
+    "descricao": "Protetor de toque seco para o rosto, pensado para usar todos os dias. Como o produto é fictício, o fator de proteção não é informado: numa loja real, ele precisa constar aqui com o registro na Anvisa.",
+    "uso": ["Aplique como último passo da rotina da manhã.", "Use quantidade generosa no rosto, no pescoço e nas orelhas.", "Reaplique ao longo do dia e depois de suar ou se molhar."],
+    "ingredientes": [
+      { "nome": "Óxido de zinco", "papel": "Filtro mineral que forma uma camada sobre a pele." },
+      { "nome": "Esqualano de cana", "papel": "Ajuda a manter a maciez." },
+      { "nome": "Chá verde", "papel": "Tem ação antioxidante na fórmula." }
+    ],
+    "combina": ["aurora", "orvalho", "alba"],
+    "alt": { "frasco": "Bisnaga creme do protetor Zênite, em pé sobre a tampa de metal acobreado.", "cena": "Protetor Zênite sobre um pedestal rosado.", "textura": "Loção branca e lisa aplicada em linhas onduladas." }
+  },
+  {
+    "slug": "ocaso", "nome": "Ocaso", "tipo": "Óleo corporal", "hora": "18h30", "momento": "Fim de tarde",
+    "volume": "100 ml", "preco": 25900, "categoria": "Corpo", "pele": ["Seca", "Normal"], "lancamento": "2026-06-18",
+    "resumo": "Um óleo seco para o corpo, na hora em que o dia desacelera.",
+    "descricao": "Óleo leve que se espalha com facilidade e deixa um brilho discreto. O perfume mistura flor de laranjeira e madeira clara.",
+    "uso": ["Depois do banho, com a pele ainda úmida, aqueça algumas gotas nas mãos.", "Massageie braços, pernas e colo.", "Espere um instante antes de se vestir."],
+    "ingredientes": [
+      { "nome": "Óleo de semente de uva", "papel": "Toque leve, espalha com facilidade." },
+      { "nome": "Óleo de maracujá", "papel": "Ajuda a manter a maciez da pele." },
+      { "nome": "Flor de laranjeira", "papel": "Compõe o perfume." }
+    ],
+    "combina": ["vespera", "alba", "orvalho"],
+    "alt": { "frasco": "Frasco retangular de vidro âmbar do óleo Ocaso, com rótulo creme e tampa de metal acobreado.", "cena": "Óleo corporal Ocaso sobre um pedestal rosado.", "textura": "Poças de óleo âmbar translúcido sobre fundo claro." }
+  },
+  {
+    "slug": "vespera", "nome": "Véspera", "tipo": "Creme facial", "hora": "22h00", "momento": "Silêncio",
+    "volume": "50 ml", "preco": 38900, "categoria": "Tratamento", "pele": ["Seca", "Normal", "Sensível"], "lancamento": "2026-10-14",
+    "resumo": "Creme denso que derrete na pele e fecha a rotina da noite.",
+    "descricao": "Textura encorpada que se desfaz com o calor das mãos. Ajuda a manter a hidratação durante a noite e deixa a pele com sensação de maciez pela manhã.",
+    "uso": ["Retire uma pequena quantidade com a espátula.", "Aqueça entre os dedos por alguns segundos.", "Pressione no rosto e no pescoço, como último passo da noite."],
+    "ingredientes": [
+      { "nome": "Ceramidas", "papel": "Ajudam a manter a barreira natural da pele." },
+      { "nome": "Manteiga de karité", "papel": "Dá corpo ao creme e ajuda a hidratar." },
+      { "nome": "Esqualano de cana", "papel": "Deixa sensação de maciez, sem pesar." }
+    ],
+    "combina": ["aurora", "orvalho", "ocaso"],
+    "alt": { "frasco": "Pote de vidro pêssego do creme Véspera, com tampa de metal acobreado.", "cena": "Pote do creme Véspera aberto sobre um pedestal rosado, com a tampa apoiada ao lado.", "textura": "Creme branco espalhado em uma pincelada larga." }
+  }
+]

@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base titulo="Pedido de demonstração" descricao="Confirmação simulada. Nenhuma compra foi realizada." indexar={false}>
+  <div class="miolo"><h1 class="titulo-pagina">Tudo certo</h1>
+    <p class="frase">Pedido <span data-numero>DEMO-00000</span>. Este é o fim da demonstração: nada foi comprado, cobrado ou enviado.</p>
+    <div class="resumo" data-resumo hidden><ul></ul><p class="total"><span>Total simulado</span><span data-total></span></p><p class="suave" data-detalhe></p></div>
+    <a class="botao" href="/loja/">Voltar à loja</a></div>
+</Base>
+<script>
+  import { reais } from '../lib/dinheiro';
+  import { produtos } from '../scripts/estado';
+  try {
+    const p = JSON.parse(sessionStorage.getItem('olmira:pedido') ?? 'null');
+    if (p) {
+      const r = document.querySelector<HTMLElement>('[data-resumo]')!; document.querySelector('[data-numero]')!.textContent = p.numero;
+      r.querySelector('ul')!.append(...p.itens.map((i: { slug: string; qtd: number }) => Object.assign(document.createElement('li'), { textContent: `${i.qtd} × ${produtos.find((x) => x.slug === i.slug)!.nome}` })));
+      r.querySelector('[data-total]')!.textContent = reais(p.t.total); r.querySelector('[data-detalhe]')!.textContent = `${{ pix: 'Pix', cartao: 'Cartão', boleto: 'Boleto' }[p.meio as 'pix']}, entrega simulada em ${p.dias} ${p.dias === 1 ? 'dia útil' : 'dias úteis'}.`; r.hidden = false;
+    }
+  } catch { /* sem resumo guardado, fica só a mensagem */ }
+</script>
+<style>.miolo { display: grid; gap: var(--e-3); justify-items: start; padding-block: clamp(1.5rem, 4vw, 4rem) var(--secao); } .frase { max-width: 40rem; } .resumo { width: min(100%, 30rem); background: var(--creme); padding: 1.5rem; display: grid; gap: .8rem; } .total { display: flex; justify-content: space-between; border-top: 1px solid var(--linha); padding-top: .8rem; font-size: 1.25rem; }</style>

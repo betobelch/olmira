@@ -1,0 +1,65 @@
+---
+import { Image } from 'astro:assets';
+import marca from '../dados/marca.json';
+import { catalogo } from '../lib/catalogo';
+import { imagem } from '../lib/imagens';
+import Icone from './Icone.astro';
+const p = await catalogo.buscar(marca.produtoHero);
+const tam = '(min-width: 64rem) min(78svh, 52vw), (min-width: 40rem) 74vw, 108vw';
+---
+<section class="hero" style={`--nome-em:${marca.larguraNome}`} data-hero>
+  <div class="cena">
+    <h1><span class="so-leitor">{marca.nome}. {marca.assinatura}</span>
+      <span class="nome" aria-hidden="true">{[...marca.nome.toUpperCase()].map((l, i) => <span class="recorte"><span class="letra" style={`--i:${i}`}>{l}</span></span>)}</span>
+    </h1>
+    <div class="produto">
+      <div class="paralaxe" data-paralaxe>
+        <div class="sombra"></div>
+        <div class="flutua">
+          <Image class="pote" src={imagem('hero-pote')} alt={`Pote aberto do creme ${p.nome}, com o creme em espiral e a tampa de metal acobreado suspensa no ar.`} widths={[480, 760, 1100, 1600]} sizes={tam} quality={84} loading="eager" fetchpriority="high" />
+          <Image class="tampa" data-tampa src={imagem('hero-tampa')} alt="" widths={[480, 760, 1100, 1600]} sizes={tam} quality={84} loading="eager" />
+        </div>
+      </div>
+    </div>
+    <div class="miolo texto">
+      <div class="fala">
+        <p class="rotulo">{marca.assinatura}</p>
+        <p class="frase-hero">{marca.frase}</p>
+        <div class="acoes">
+          <a class="botao" href="/loja/">Conhecer a linha <Icone nome="seta" tamanho={16} /></a>
+          <a class="mini" href={`/produto/${p.slug}/`}><Image src={imagem(`${p.slug}-frasco`)} alt="" width={96} quality={80} loading="eager" /><span class="rotulo">{p.tipo}<br />{p.nome}</span></a>
+        </div>
+      </div>
+      <p class="indicador mono" aria-hidden="true"><span class="fio"></span><span><span data-etapa>01</span> / 03 — <span data-etapa-texto data-textos={JSON.stringify(marca.etapasHero)}>{marca.etapasHero[0]}</span></span></p>
+    </div>
+  </div>
+</section>
+<script>import '../scripts/hero';</script>
+<style>
+  .hero { position: relative; margin-top: calc(var(--barra) * -1); }
+  .cena { background: linear-gradient(180deg, var(--pessego) 0%, var(--pessego) 30%, var(--nude) 100%); position: relative; min-height: 100svh; padding-top: var(--barra); overflow: clip; display: grid; grid-template: auto 1fr auto / minmax(0, 1fr); }
+  h1 { line-height: 1; }
+  .nome { display: flex; justify-content: center; font: 500 calc(93vw / var(--nome-em))/.8 var(--serifa); color: var(--taupe); opacity: .78; padding-top: .06em; user-select: none; }
+  .recorte { display: block; overflow: clip; overflow-clip-margin: .02em; padding-block: .06em; }
+  .letra { display: block; }
+  :global(.estreia) .letra { animation: sobe 1.3s var(--suave) both; animation-delay: calc(var(--i) * 70ms); } @keyframes sobe { from { transform: translateY(105%); } }
+
+  .produto { position: relative; z-index: 1; width: 108vw; margin: -11vw -4vw -5vw; pointer-events: none; }
+  .paralaxe, .flutua { position: relative; will-change: transform; } .flutua { animation: flutua 7s ease-in-out infinite alternate; } @keyframes flutua { from { transform: translateY(-1.1%); } to { transform: translateY(1.3%); } }
+  .pote, .tampa { width: 100%; } .tampa { position: absolute; inset: 0; transform-origin: 56% 30%; will-change: transform; }
+  .sombra { position: absolute; left: 24%; right: 24%; bottom: 9%; height: 11%; background: radial-gradient(closest-side, rgb(110 62 44 / .36), rgb(110 62 44 / 0)); }
+  .texto { position: relative; z-index: 2; padding-bottom: 1.5rem; }
+  .frase-hero { margin-top: .9rem; max-width: 25rem; } .acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem 1.75rem; margin-top: 1.6rem; }
+  .mini { display: flex; align-items: center; gap: .9rem; text-decoration: none; } .mini img { width: 3.25rem; height: 4.1rem; object-fit: contain; background: var(--creme); } .mini .rotulo { font-size: .6875rem; letter-spacing: .18em; }
+  .indicador { display: flex; align-items: flex-end; gap: .8rem; margin-top: 1.6rem; } .fio { width: 1px; height: 2.6rem; background: var(--cobre); }
+
+  @media (min-width: 40rem) and (max-width: 63.99rem) { .produto { width: 74vw; margin: -11vw auto -5vw; } }
+  @media (min-width: 64rem) {
+    .hero { height: 175svh; } .cena { position: sticky; top: 0; height: 100svh; min-height: 38rem; grid-template-rows: auto 1fr; }
+    .nome { font-size: min(calc(93vw / var(--nome-em)), 62svh); }
+    .produto { position: absolute; width: min(78svh, 52vw); top: 60.5%; left: 50%; translate: -50% -50%; margin: 0; }
+    .texto { align-self: end; padding-bottom: 2rem; } .frase-hero { max-width: 21rem; } .acoes { max-width: 24rem; }
+  }
+  @media (min-width: 64rem) and (max-width: 80rem) { .produto { left: 56%; } .frase-hero { max-width: 17rem; } .acoes { max-width: 16rem; } }
+  @media (min-width: 64rem) and (prefers-reduced-motion: reduce) { .hero { height: auto; } }
+</style>

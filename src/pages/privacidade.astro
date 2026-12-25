@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import marca from '../dados/marca.json';
+---
+<Base titulo="Privacidade" descricao={`O que o site da ${marca.nome} guarda no seu navegador e o que não coleta.`}>
+  <div class="miolo"><h1 class="titulo-pagina">Privacidade</h1><div class="texto">
+    <h2>Nesta demonstração</h2><p>Nenhum formulário envia dados. O que você digita no contato, na carta mensal ou no checkout é conferido no seu navegador e descartado. Não há campos de cartão.</p>
+    <h2>O que fica no seu navegador</h2><p>Sacola, favoritos, cupom, CEP do frete e a marca de primeira visita, no armazenamento local. O resumo do pedido simulado some quando você fecha a aba. <button type="button" class="link" data-apagar>Apagar tudo agora</button></p><p role="status" data-apagado></p>
+    <h2>Cookies</h2><p>O site não usa cookies nem ferramentas de rastreamento.</p>
+    <h2>Numa loja real</h2><p>Aqui entram o responsável pelos dados, a base legal de cada uso, o prazo de guarda e o canal para pedir acesso, correção ou exclusão, conforme a Lei 13.709/2018 (LGPD).</p>
+  </div></div>
+</Base>
+<script>
+  document.querySelector('[data-apagar]')!.addEventListener('click', () => { try { for (const g of [localStorage, sessionStorage]) Object.keys(g).filter((k) => k.startsWith('olmira:')).forEach((k) => g.removeItem(k)); } catch { /* nada guardado */ } document.querySelector('[data-apagado]')!.textContent = 'Apagado deste navegador.'; });
+</script>
+<style>h1 { padding-block: clamp(1.5rem, 4vw, 4rem) var(--e-3); font-size: clamp(2.75rem, 1.6rem + 6vw, 7rem); } .texto { max-width: 40rem; padding-bottom: var(--secao); } h2 { font-size: 2rem; margin: 2.2rem 0 .6rem; }</style>

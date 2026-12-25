@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import Aviso from '../components/Aviso.astro';
+import marca from '../dados/marca.json';
+---
+<Base titulo="Contato" descricao={`Fale com a ${marca.nome}. Formulário de demonstração: nada é enviado.`}>
+  <div class="miolo grade"><div><h1 class="titulo-pagina">Escreva<br />para nós</h1><p class="frase">Uma dúvida sobre a rotina, um pedido ou só um oi.</p><p class="suave">{marca.email}<br />{marca.horario}</p></div>
+    <form data-simulado novalidate>
+      <div class="campo"><label for="nome">Nome</label><input id="nome" name="nome" autocomplete="name" required maxlength="120" /></div>
+      <div class="campo"><label for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="email" required maxlength="160" /></div>
+      <div class="campo"><label for="mensagem">Mensagem</label><textarea id="mensagem" name="mensagem" required maxlength="2000"></textarea></div>
+      <label class="aceite"><input type="checkbox" name="aceite" required /><span>Aceito que meus dados sejam usados para responder a esta mensagem, conforme a <a href="/privacidade/">política de privacidade</a>.</span></label>
+      <button class="botao">Enviar mensagem</button>
+      <Aviso ok="Mensagem conferida. Nesta demonstração, nada foi enviado nem guardado." />
+    </form></div>
+</Base>
+<script>import '../scripts/simulado';</script>
+<style>.grade { display: grid; gap: var(--e-4); padding-block: clamp(1.5rem, 4vw, 4rem) var(--secao); } .grade > div { display: grid; gap: 1.5rem; align-content: start; } .frase { max-width: 24rem; } form { display: grid; gap: 1.3rem; justify-items: start; } .campo { width: 100%; } @media (min-width: 64rem) { .grade { grid-template-columns: 1.3fr 1fr; gap: var(--e-5); } form { padding-top: 1.5rem; } }</style>

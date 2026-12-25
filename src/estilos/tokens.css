@@ -1,0 +1,41 @@
+/* Trocar de marca começa aqui: cores, fontes, espaços e raios. */
+:root {
+  /* cores */
+  --pessego: #f6e4d9;
+  --nude: #efd5c7;
+  --creme: #fbf6f2;
+  --cafe: #3e2b26;
+  --cafe-suave: #6a5047;   /* texto secundário: 5,9:1 sobre o pêssego */
+  --taupe: #8c7568;        /* só nome da marca e títulos grandes */
+  --cobre: #b9785a;        /* só linhas, pontos e ícones ativos */
+  --cobre-texto: #8a4f33;  /* cobre escurecido para texto pequeno */
+  --linha: #dcc3b5;
+  --contorno: #a18677;     /* borda de campo */
+  --erro: #8f2f1f;
+
+  /* fontes */
+  --serifa: 'Cormorant', 'Cormorant Garamond', Georgia, serif;
+  --sans: 'Jost', 'Century Gothic', system-ui, sans-serif;
+  --mono: 'DM Mono', ui-monospace, Menlo, monospace;
+
+  /* tamanhos */
+  --t-nota: .8125rem;
+  --t-menor: .9375rem;
+  --t-texto: 1.0625rem;
+  --t-frase: clamp(1.5rem, 1.2rem + 1.2vw, 2.125rem);
+  --t-titulo: clamp(2.5rem, 1.7rem + 3.4vw, 5rem);
+  --t-pagina: clamp(3.25rem, 1.6rem + 7vw, 8.5rem);
+
+  /* espaços */
+  --e-1: .5rem; --e-2: 1rem; --e-3: 1.5rem; --e-4: 2.5rem; --e-5: 4rem; --e-6: 6.5rem;
+  --secao: clamp(5.5rem, 3.5rem + 8vw, 11rem);
+  --margem: clamp(1.25rem, 4vw, 4rem);
+  --barra: 4.5rem;
+
+  /* raios */
+  --pilula: 999px;
+  --canto: 2px;
+
+  /* movimento */
+  --suave: cubic-bezier(.22, .7, .2, 1);
+}

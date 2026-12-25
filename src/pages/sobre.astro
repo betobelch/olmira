@@ -1,0 +1,23 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import marca from '../dados/marca.json';
+import { imagem } from '../lib/imagens';
+import { organizacao } from '../lib/schema';
+---
+<Base titulo="Sobre" descricao={`A história da ${marca.nome}, uma marca fictícia de cuidados com a pele organizada pelas horas do dia.`} dados={[organizacao()]}>
+  <div class="miolo abre"><h1 class="titulo-pagina">Uma marca<br />que olha a luz</h1></div>
+  <Image class="faixa" src={imagem('linha')} alt="Os seis produtos da Olmira lado a lado sobre pedestais rosados: gel de limpeza, tônico, sérum, creme, protetor e óleo corporal." widths={[700, 1200, 2000]} sizes="100vw" quality={82} loading="eager" fetchpriority="high" />
+  <div class="miolo texto">
+    <p class="frase">A {marca.nome} nasceu de uma pergunta simples: por que a pele das sete da manhã receberia o mesmo cuidado da pele das dez da noite?</p>
+    <div class="colunas"><p>A resposta virou uma linha de seis produtos, cada um com a sua hora. De manhã, água e texturas leves. No meio do dia, proteção. À noite, o que é denso e pede tempo.</p><p>Os nomes vêm da luz: Alba, Orvalho, Aurora, Zênite, Ocaso, Véspera. Os frascos seguem a mesma ideia, em vidro cor de pêssego e metal acobreado, que mudam de tom conforme a janela.</p></div>
+  </div>
+  <section class="par"><Image src={imagem('ocaso-cena')} alt="Óleo corporal Ocaso, em frasco retangular de vidro âmbar, sobre um pedestal." widths={[480, 800, 1200]} sizes="(min-width: 64rem) 45vw, 100vw" quality={82} />
+    <div><h2 class="titulo">Poucas coisas, bem feitas</h2><p>Seis produtos são suficientes. Preferimos melhorar uma fórmula a lançar outra. Quando algo sai da linha, é porque deixou de ter função.</p><a class="botao vazado" href="/loja/">Ver os seis</a></div></section>
+  {marca.demonstrativo && <p class="miolo nota suave">Esta história é fictícia. Numa loja real, aqui entram a origem da marca, as pessoas e os lugares por trás dela.</p>}
+</Base>
+<style>
+  .abre { padding-block: clamp(1.5rem, 4vw, 4rem) var(--e-4); } .faixa { width: 100%; height: auto; max-height: 62vw; object-fit: cover; } .texto { padding-block: var(--secao); display: grid; gap: var(--e-4); } .texto .frase { max-width: 44rem; font-size: clamp(1.75rem, 1.2rem + 2.2vw, 3rem); line-height: 1.18; }
+  .colunas { display: grid; gap: 1.5rem 3rem; max-width: 58rem; } .par { background: var(--creme); display: grid; } .par img { width: 100%; height: 100%; object-fit: cover; } .par div { padding: var(--e-5) var(--margem); display: grid; gap: 1.5rem; align-content: center; justify-items: start; } .par p { max-width: 28rem; } .nota { padding-block: var(--e-4); font-size: var(--t-menor); }
+  @media (min-width: 48rem) { .colunas { grid-template-columns: 1fr 1fr; margin-left: auto; } } @media (min-width: 64rem) { .par { grid-template-columns: 1fr 1.2fr; } .par div { padding-inline: clamp(3rem, 8vw, 9rem); } }
+</style>

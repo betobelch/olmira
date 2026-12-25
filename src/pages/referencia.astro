@@ -1,0 +1,21 @@
+---
+// Página de trabalho: tokens e componentes num lugar só. Fora do menu e dos buscadores.
+import Base from '../layouts/Base.astro';
+import Icone from '../components/Icone.astro';
+import Preco from '../components/Preco.astro';
+import Vitrine from '../components/Vitrine.astro';
+import { catalogo } from '../lib/catalogo';
+const cores = [['pessego', 'Fundo'], ['nude', 'Fundo de apoio'], ['creme', 'Superfície de produto'], ['cafe', 'Texto e botões'], ['cafe-suave', 'Texto secundário'], ['taupe', 'Títulos grandes'], ['cobre', 'Linhas e pontos'], ['cobre-texto', 'Preço em promoção'], ['linha', 'Divisórias'], ['contorno', 'Borda de campo']];
+const icones = ['busca', 'coracao', 'sacola', 'menu', 'fechar', 'seta', 'volta', 'mais', 'menos', 'lupa'] as const;
+const p = await catalogo.buscar('orvalho');
+---
+<Base titulo="Referência" descricao="Tokens e componentes do projeto." indexar={false}><div class="miolo">
+  <h1 class="titulo-pagina">Referência</h1>
+  <h2>Cores</h2><ul class="cores">{cores.map(([c, u]) => <li><span style={`background:var(--${c})`}></span><p class="mono">--{c}</p><p>{u}</p></li>)}</ul>
+  <h2>Tipografia</h2><div class="pilha"><p class="titulo-pagina">Olmira</p><p class="titulo">Título de seção</p><p class="frase">Frase de abertura, em serifa.</p><p class="rotulo">Assinatura com espaçamento largo</p><p>Texto de leitura em Jost, com 17 px e entrelinha de 1,65.</p><p class="mono">50 ml, 22h00, 01 / 03</p></div>
+  <h2>Botões e ícones</h2><div class="fila"><a class="botao" href="/loja/">Principal <Icone nome="seta" tamanho={16} /></a><button class="botao vazado" type="button">Secundário</button><a class="link" href="/loja/">Link de texto</a></div><div class="fila">{icones.map((i) => <Icone nome={i} tamanho={24} />)}</div>
+  <h2>Preço</h2><div class="fila"><Preco preco={38900} /><Preco preco={14900} anterior={17900} /></div>
+  <h2>Campos</h2><div class="campos"><div class="campo"><label for="r-a">Campo</label><input id="r-a" /></div><div class="campo"><label for="r-b">Campo com erro</label><input id="r-b" aria-invalid="true" aria-describedby="r-c" /><p class="falta" id="r-c">Preencha este campo.</p></div></div>
+  <h2>Produto</h2><div class="um"><Vitrine produto={p} nivel="h3" /></div>
+</div></Base>
+<style>.miolo { padding-block: 2rem var(--secao); } h2 { font-size: 2rem; margin: 3.5rem 0 1.2rem; } .cores { display: grid; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); gap: 1.2rem; } .cores span { display: block; height: 5rem; border: 1px solid var(--linha); margin-bottom: .5rem; } .cores p { font-size: var(--t-nota); } .pilha { display: grid; gap: 1.2rem; } .fila { display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: center; margin-bottom: 1.5rem; } .campos { display: grid; gap: 1.5rem; max-width: 24rem; } .um { max-width: 22rem; }</style>
