@@ -10,7 +10,7 @@
   "produtoDestaque": "aurora",
   "demonstrativo": true,
   "aviso": "Loja demonstrativa. Marca e produtos fictícios. Nenhuma compra é realizada.",
-  "site": { "url": "https://olmira.example", "indexar": true },
+  "site": { "url": "https://olmira.bittracos.workers.dev", "indexar": true },
   "menu": [
     { "nome": "Início", "href": "/" },
     { "nome": "Sobre", "href": "/sobre/" },

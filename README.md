@@ -6,7 +6,7 @@
 
 ![Astro](https://img.shields.io/badge/Astro-7-3e2b26) ![TypeScript](https://img.shields.io/badge/TypeScript-estrito-8c7568) ![Licença](https://img.shields.io/badge/licen%C3%A7a-MIT-b9785a)
 
-Português · [English](README.en.md)
+Português · [English](README.en.md) · [Ver a loja](https://olmira.bittracos.workers.dev)
 
 ![Hero no computador](docs/capturas/hero-computador.webp)
 
